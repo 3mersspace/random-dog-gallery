@@ -1,0 +1,185 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #5f6673;
+  --border: #e3e6eb;
+  --accent: #2f5bea;
+  --accent-hover: #2449c4;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(22, 24, 29, 0.06);
+}
+
+/* Image area */
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef0f3;
+}
+
+.dog-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fade-in 0.35s ease;
+}
+
+/* Loading state */
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #eef0f3 30%, #f8f9fb 50%, #eef0f3 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  display: none;
+}
+
+.spinner-wrap {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.frame[data-state="loading"] .skeleton { display: block; }
+.frame[data-state="loading"] .spinner-wrap { display: grid; }
+
+/* Error state */
+.error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px;
+  text-align: center;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.error[hidden],
+.dog-image[hidden] {
+  display: none;
+}
+
+.error-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.error-message {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 36ch;
+}
+
+/* Button */
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover:not(:disabled) { background: var(--accent-hover); }
+.btn:active:not(:disabled) { transform: scale(0.99); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn:focus-visible {
+  outline: 3px solid rgba(47, 91, 234, 0.4);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 640px) {
+  .card { padding: 20px; }
+  .btn { width: auto; margin-inline: auto; padding-inline: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .spinner, .dog-image { animation: none; }
+}
