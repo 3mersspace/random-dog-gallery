@@ -24,3 +24,4 @@ frontend/style.css
 frontend/script.js
 requirements.txt
 ```
+<img width="1918" height="932" alt="Screenshot 2026-12-24 195209" src="https://github.com/user-attachments/assets/730bd034-43fd-45ec-82c4-15c8812e79f8" />
