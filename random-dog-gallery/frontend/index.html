@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Dog Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Random Dog Gallery</h1>
+      <p>A new dog every time you click.</p>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="frame" id="frame" data-state="loading">
+        <div class="skeleton" aria-hidden="true"></div>
+
+        <div class="spinner-wrap" role="status">
+          <div class="spinner"></div>
+          <span class="visually-hidden">Loading dog image</span>
+        </div>
+
+        <img id="dog-image" class="dog-image" alt="A random dog" hidden>
+
+        <div class="error" id="error" role="alert" hidden>
+          <p class="error-title">Couldn't load a dog</p>
+          <p class="error-message" id="error-message"></p>
+        </div>
+      </div>
+
+      <button class="btn" id="next-btn" type="button">Next Dog</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
